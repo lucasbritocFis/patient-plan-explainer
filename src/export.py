@@ -13,9 +13,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DISCLAIMER = (
-    "Este documento e meramente informativo e nao substitui a orientacao "
-    "do medico ou fisico medico responsavel pelo seu tratamento. "
-    "Em caso de duvida, converse com sua equipe de saude."
+    "Este documento é meramente informativo e não substitui a orientação "
+    "do médico ou físico médico responsável pelo seu tratamento. "
+    "Em caso de dúvida, converse com sua equipe de saúde."
 )
 
 
@@ -55,9 +55,9 @@ class PDFProfissional(FPDF):
         self.ln(3)
         self.set_font("helvetica", "", 7)
         self.set_text_color(150, 150, 150)
-        self.cell(95, 4, "Documento informativo - consulte sua equipe para duvidas clinicas",
+        self.cell(95, 4, "Documento informativo - consulte sua equipe para dúvidas clínicas",
                   align="L")
-        self.cell(95, 4, f"Pagina {self.page_no()}/{{nb}}", align="R")
+        self.cell(95, 4, f"Página {self.page_no()}/{{nb}}", align="R")
 
 
 def _adicionar_secao(pdf, titulo):
@@ -78,10 +78,10 @@ def _adicionar_quick_facts(pdf, dados):
     _adicionar_secao(pdf, "Resumo do Tratamento")
 
     items = [
-        ("Tecnica", dados.get("tecnica_provavel", "---")),
-        ("Sessoes", str(dados.get("numero_fracoes", "---"))),
+        ("Técnica", dados.get("tecnica_provavel", "---")),
+        ("Sessões", str(dados.get("numero_fracoes", "---"))),
         ("Dose total", f"{dados.get('dose_total_gy', '---')} Gy"),
-        ("Dose por sessao", f"{dados.get('dose_por_fracao_gy', '---')} Gy"),
+        ("Dose por sessão", f"{dados.get('dose_por_fracao_gy', '---')} Gy"),
         ("Equipamento", dados.get("maquina", "---")),
         ("Campos", str(dados.get("numero_campos", "---"))),
     ]
@@ -158,7 +158,7 @@ def gerar_pdf(texto_paciente, dados_extraidos=None):
     # Data de geração
     pdf.set_font("helvetica", "", 8)
     pdf.set_text_color(150, 150, 150)
-    pdf.cell(0, 5, f"Gerado em: {datetime.now().strftime('%d/%m/%Y as %H:%M')}",
+    pdf.cell(0, 5, f"Gerado em: {datetime.now().strftime('%d/%m/%Y às %H:%M')}",
              align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
     pdf.ln(3)
 
@@ -167,7 +167,7 @@ def gerar_pdf(texto_paciente, dados_extraidos=None):
         _adicionar_quick_facts(pdf, dados_extraidos)
 
     # Narrativa
-    _adicionar_secao(pdf, "Explicacao do Tratamento")
+    _adicionar_secao(pdf, "Explicação do Tratamento")
 
     pdf.set_font("helvetica", size=11)
     pdf.set_text_color(40, 40, 40)
@@ -196,7 +196,7 @@ def _gerar_audio_gemini(texto):
     response = client.models.generate_content(
         model="gemini-2.5-flash-preview-tts",
         contents=f"Leia o texto abaixo em voz alta, de forma calma e acolhedora, "
-                 f"como um profissional de saude conversando com o paciente:\n\n{texto}",
+                 f"como um profissional de saúde conversando com o paciente:\n\n{texto}",
         config=types.GenerateContentConfig(
             response_modalities=["audio"],
             speech_config=types.SpeechConfig(
