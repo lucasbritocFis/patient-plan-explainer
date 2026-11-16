@@ -3,8 +3,7 @@
 ![CI](https://github.com/lucasbritocFis/patient-plan-explainer/actions/workflows/ci.yml/badge.svg)
 
 > DICOM RT → patient-friendly treatment explanations.
-> PDF and audio, in Brazilian Portuguese. Built for LATAM radiotherapy clinics.
-
+> PDF and audio, in Brazilian Portuguese. The gap between technical treatment-planning information and patient understanding motivates this prototype. Its impact on clinical outcomes has not yet been evaluated.
 ## The clinical problem this solves
 
 A radiotherapy treatment plan is born as a DICOM RT bundle: structured data about prescriptions, beams, dose distributions, and target volumes. It is written for treatment planning systems and clinical staff — not for the person who is about to receive the treatment.
